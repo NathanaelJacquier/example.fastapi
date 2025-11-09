@@ -1,0 +1,31 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8080:8000"
+    volumes:
+      - ./:/usr/src/app
+    environment:
+      - DATABASE_HOSTNAME=postgres
+      - DATABASE_PORT=5432
+      - DATABASE_PASSWORD=what
+      - DATABASE_NAME=fastapi
+      - DATABASE_USERNAME=postgres
+      - SECRET_KEY=hqirehiedjfhqlhdkfjhsdhfkdfshfjsdhqkseheuehsuterutyiahutsf
+      - ACCESS_TOKEN_EXPIRE_MINUTES=30
+      - ALGORITHM=HS256
+    depends_on:
+      - postgres
+    command: >
+      sh -c "
+        until pg_isready -h postgres -p 5432; do sleep 1; done &&
+        alembic upgrade head &&
+        uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+      "
+  postgres:
+    image: postgres:18
+    environment:
+      - POSTGRES_PASSWORD=what
+      - POSTGRES_DB=fastapi
+    volumes:
+      - ./fastapi/volumes:/var/lib/postgresql

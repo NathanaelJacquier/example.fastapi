@@ -12,15 +12,20 @@ from app.database import engine
 
 app = FastAPI()
 
-origins = ["https://www.google.com"]
+# origins = ["https://www.google.com"]
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=origins,
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+# app.add_middleware(
+#     CORSMiddleware,
+#     allow_origins=origins,
+#     allow_credentials=True,
+#     allow_methods=["*"],
+#     allow_headers=["*"],
+# )
+
+
+@app.get("/")
+def hello():
+    return {"message" :"hello world  !! you okay ? I am !! Me too"}
 
 
 app.include_router(post.router) 
